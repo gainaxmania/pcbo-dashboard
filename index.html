@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>P-CBO·P-CBS 편입현황</title>
+<script>
+// 기기별 자동 전환: 휴대폰이면 모바일 페이지(m/)로. ?view=pc 로 들어오면 이 창에서는 PC 화면 유지.
+(function(){try{
+  var q=new URLSearchParams(location.search),ss=window.sessionStorage;
+  if(q.get('view')==='pc'){ss&&ss.setItem('pcbo-view','pc');return}
+  if(ss&&ss.getItem('pcbo-view')==='pc')return;
+  var phone=/iPhone|iPod|Android.+Mobile|Windows Phone|BlackBerry|Opera Mini/i.test(navigator.userAgent)||(matchMedia('(max-width: 700px)').matches&&matchMedia('(pointer: coarse)').matches);
+  if(phone)location.replace('m/'+location.hash);
+}catch(e){}})();
+</script>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+/* Layout: navy brand bar with section nav → notice strip → 편입안내 summary → KPI strip → 편입기업 table → 회차 charts → 발행조건 → 자료 출처.
+   Palette: CI brown (#653112, from the true friend logo) for the top bar, headings and key figures; 한국투자증권 navy (#0d4d79, from the firm's P-CBO guide cover) for controls, data and the rule under the bar; blue-biased neutrals. */
+:root{
+  --bg:#f3f6f9; --surface:#ffffff; --sunk:#e9eff5; --line:#d3dde7; --fg:#132232; --muted:#536579;
+  --brand:#653112; --brand-deep:#4c230b; --on-brand:#ffffff; --on-brand-muted:#e8d2c0; --navy:#0d4d79;
+  --accent:#0d4d79; --accent-soft:#e1ebf4; --accent-fg:#ffffff;
+  --c-big:#0d4d79; --c-mid:#6e9cc2; --c-sme:#a8693a;
+  --brown:#653112; --brown-soft:#f3e9e1;
+  --ok:#1f7a4d; --ok-soft:#dff1e7; --warn:#9a6212; --warn-soft:#f8ecd6; --off:#6b7885; --off-soft:#e8edf2;
+  --sample:#9b3d2f; --sample-soft:#fbe9e5;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a131c; --surface:#101d29; --sunk:#162636; --line:#243649; --fg:#e2eaf2; --muted:#93a6b9;
+  --brand:#4f2610; --brand-deep:#3a1b0a; --on-brand:#ffffff; --on-brand-muted:#dcc1aa; --navy:#3f86c2;
+  --accent:#6eaee0; --accent-soft:#14314b; --accent-fg:#06192a;
+  --c-big:#6eaee0; --c-mid:#2f6a9a; --c-sme:#d39a62; --brown:#d9a578; --brown-soft:#2e2118;
+  --ok:#6fd09d; --ok-soft:#173a2a; --warn:#e8b05c; --warn-soft:#3a2c14; --off:#93a1ae; --off-soft:#1f2f3f;
+  --sample:#f0907f; --sample-soft:#3a1f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a131c; --surface:#101d29; --sunk:#162636; --line:#243649; --fg:#e2eaf2; --muted:#93a6b9;
+  --brand:#4f2610; --brand-deep:#3a1b0a; --on-brand:#ffffff; --on-brand-muted:#dcc1aa; --navy:#3f86c2;
+  --accent:#6eaee0; --accent-soft:#14314b; --accent-fg:#06192a;
+  --c-big:#6eaee0; --c-mid:#2f6a9a; --c-sme:#d39a62; --brown:#d9a578; --brown-soft:#2e2118;
+  --ok:#6fd09d; --ok-soft:#173a2a; --warn:#e8b05c; --warn-soft:#3a2c14; --off:#93a1ae; --off-soft:#1f2f3f;
+  --sample:#f0907f; --sample-soft:#3a1f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num,td.n,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:var(--on-brand);border-bottom:1px solid var(--brand-deep)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;margin-right:auto;flex-wrap:wrap}
+.brand b{font-size:17px;letter-spacing:-.01em;font-weight:700}
+.brand span{color:var(--on-brand-muted);font-size:12px}
+nav.sec{display:flex;gap:2px;flex-wrap:wrap}
+nav.sec a{text-decoration:none;color:var(--on-brand-muted);padding:6px 11px;border-radius:5px;font-weight:500;font-size:13px}
+nav.sec a:hover{background:var(--brand-deep);color:var(--on-brand)}
+nav.sec a:focus-visible{outline-color:var(--on-brand)}
+@media (max-width:640px){
+  .top .wrap{padding-block:8px 4px;gap:2px}
+  .brand b{font-size:15px}.brand span{display:none}
+  nav.sec{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;margin-inline:-8px}
+  nav.sec::-webkit-scrollbar{display:none}
+  nav.sec a{white-space:nowrap;padding:6px 8px}
+  section{scroll-margin-top:96px}
+}
+
+.sample-bar{background:var(--sample-soft);color:var(--sample);border-bottom:1px solid var(--line)}
+.disc{display:flex;flex-direction:column;gap:1px;margin-top:4px;font-size:12px;color:var(--muted)}
+.sample-bar.src-real{background:var(--accent-soft);color:var(--fg);border-bottom-color:var(--line)}
+.sample-bar .wrap{padding-block:8px;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.tag.sample{background:var(--sample-soft);color:var(--sample);border:1px solid currentColor}
+.tag.real{background:var(--ok-soft);color:var(--ok);border:1px solid currentColor}
+
+main .wrap{display:grid;gap:40px;padding-block:24px 64px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:80px}
+.sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sh h2{font-size:20px;letter-spacing:-.015em;color:var(--brown)}
+section>.sh:first-child{padding-bottom:10px;border-bottom:2px solid var(--brown)}
+.sh p{margin:0;color:var(--muted);font-size:13px;flex-basis:100%}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--surface);padding:14px 16px;display:grid;gap:2px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:24px;font-weight:500;letter-spacing:-.02em;color:var(--brown)}
+.kpi .v small{font-size:13px;color:var(--muted);margin-left:3px;font-family:var(--font)}
+.kpi .s{font-size:12px;color:var(--muted)}
+@media (max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)}}
+
+/* filters */
+.filters{display:grid;grid-template-columns:2fr repeat(7,minmax(0,1fr)) auto;gap:8px;align-items:end}
+.filters label{display:grid;gap:3px;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+input,select,button{font:inherit;color:var(--fg)}
+input[type=search],input[type=date],select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+button.ghost{background:none;border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;color:var(--muted)}
+button.ghost:hover{color:var(--fg);border-color:var(--muted)}
+@media (max-width:980px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+@media (max-width:520px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.03em;background:var(--sunk);position:sticky;top:0}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:3px;align-items:center}
+th button:focus-visible{outline:2px solid var(--accent)}
+td.n,th.n{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--sunk)}
+tbody tr.sel td{background:var(--accent-soft)}
+.co{font-weight:600}
+.sub{color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px}
+.st-잔액보유{background:var(--ok-soft);color:var(--ok)}
+.st-발행예정{background:var(--warn-soft);color:var(--warn)}
+.st-상환완료{background:var(--off-soft);color:var(--off)}
+.st-차환완료{background:var(--accent-soft);color:var(--accent)}
+.link{font-size:12px;color:var(--accent)}
+.kd-신규{background:var(--accent-soft);color:var(--accent)}
+.kd-연장{background:var(--warn-soft);color:var(--warn)}
+.tfoot select{width:auto;padding:4px 6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.tfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.pager{display:flex;gap:6px;align-items:center}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.modal{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--fg) 45%,transparent);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.detail{padding:20px;display:grid;gap:12px;width:100%;max-width:640px;max-height:min(85vh,900px);overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.xbtn{background:none;border:1px solid var(--line);border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:18px;line-height:1;color:var(--muted)}
+.xbtn:hover{color:var(--fg);border-color:var(--muted)}
+body.noscroll{overflow:hidden}
+.modal[hidden]{display:none}
+.detail h3{font-size:16px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;text-align:right}
+.hist{display:grid;gap:6px}
+.hist .h{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:6px 8px;background:var(--sunk);border-radius:6px}
+.empty{color:var(--muted);font-size:13px}
+
+/* charts */
+.charts{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart{padding:16px;display:grid;gap:10px}
+.chart h3{font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+svg text{fill:var(--muted);font-family:var(--mono);font-size:10px}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .lbl{fill:var(--fg)}
+
+/* terms */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer;color:var(--muted);font-weight:600}
+.tabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.latest{padding:16px;border:2px solid var(--accent);background:linear-gradient(var(--accent-soft),var(--surface) 70%)}
+.latest .lh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}.latest .lh h3{margin:0;font-size:17px}
+.pill.lb{background:var(--accent);color:var(--accent-fg)}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.dates{grid-template-columns:minmax(0,1fr)}}
+.dt{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.dt .k{font-weight:700;color:var(--text);font-size:12px}.dt>b{font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
+.dt.d2{border-top-color:var(--off)}.dt.d3{border-top-color:var(--warn)}
+.explain{margin-top:12px;font-size:13.5px}.explain p{margin:0 0 4px}.explain ul,.cav{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px}
+.tsel{padding:12px 12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}.tsel label{font-weight:700}.tsel select{width:auto;max-width:100%}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+td.empty{color:var(--muted)}
+.grid2>.panel{padding:14px}
+.docrow{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.4fr) auto;gap:8px 20px;align-items:center;padding:12px 16px}
+.docrow h3{margin:0;font-size:14px}.docrow .meta{font-size:12px;color:var(--muted)}
+.docrow ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}.docrow li::before{content:"· "}
+@media (max-width:760px){.docrow{grid-template-columns:minmax(0,1fr)}.docrow .btn{justify-self:start}}
+#docs-list{display:block}
+.srcbox{padding:16px 20px;font-size:13.5px}.srcbox p{margin:0 0 8px}.srcbox ul{margin:0 0 10px;padding-left:18px;display:grid;gap:4px}
+.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media (max-width:900px){.sumgrid{grid-template-columns:minmax(0,1fr)}}
+.sm{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.sm .k{font-size:11px;font-weight:700;color:var(--brown);letter-spacing:.04em}.sm b{font-size:16px}.sm p{margin:0;font-size:13px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fact{padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.fact b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.dn{color:var(--ok)}.up{color:var(--sample)}
+.note{color:var(--muted);font-size:12px;margin:0}
+
+/* docs */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.docs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.warn{font-size:12px;padding:8px 10px;border-radius:6px;background:var(--warn-soft);color:var(--warn)}
+@media (max-width:860px){.docs{grid-template-columns:minmax(0,1fr)}}
+.doc{padding:16px;display:grid;gap:12px;align-content:start}
+.doc h3{font-size:15px}
+.doc .meta{color:var(--muted);font-size:12px}
+.doc ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:13px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 auto;border:1px solid var(--line);border-radius:6px;padding:0;background:#fff;cursor:pointer;width:96px;overflow:hidden}
+.thumbs button img{display:block;width:100%}
+.thumbs button[aria-current=true]{outline:2px solid var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-fg);text-decoration:none;padding:7px 12px;border-radius:6px;font-weight:600;font-size:13px;border:0;cursor:pointer}
+.btn.sec{background:var(--sunk);color:var(--fg)}
+.viewer{padding:12px;display:grid;gap:10px}
+.viewer .vh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.viewer img{width:100%;max-width:880px;justify-self:center;border:1px solid var(--line);border-radius:6px;background:#fff}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.flow{grid-template-columns:minmax(0,1fr)!important}}
+.step{padding:14px 16px;display:grid;gap:6px;align-content:start}
+.step h3{font-size:14px}.step p{margin:0;font-size:13px;color:var(--muted)}
+.step .k{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.imp{padding:16px;display:grid;gap:12px}
+.imp .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.imp input[type=file]{font-size:13px;max-width:100%}
+.msg{font-size:13px;padding:8px 10px;border-radius:6px;background:var(--sunk)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}.msg.err{background:var(--sample-soft);color:var(--sample)}
+code{font-family:var(--mono);font-size:12px;background:var(--sunk);padding:1px 5px;border-radius:4px}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:16px 32px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>P-CBO·P-CBS 편입현황</b><span>신용보증기금 채권시장안정 유동화보증</span></div>
+    <nav class="sec" aria-label="섹션">
+      <a href="#docs">편입안내</a><a href="#terms">발행조건</a><a href="#companies">편입기업</a><a href="#rounds">회차별 요약</a><a href="#data">자료 출처</a><a href="m/?view=m">모바일</a>
+    </nav>
+  </div>
+</header>
+<div class="sample-bar src-real" id="srcbar"><div class="wrap"><span class="tag real" id="srctag">DART 공시</span><span id="srctext">편입기업 목록은 DART에 공시된 신보 P-CBO 유동화전문회사 171개 회차와 신보글로벌(해외) 7개 회차(2020.1~2026.11 발행) 자료입니다. <b>잔액은 재계산한 추정치</b>입니다.<span class="disc"><span>· 공시 자료를 옮기고 가공하는 과정에서 오류가 있을 수 있습니다.</span><span>· 본 자료는 참고용이며, 내용의 정확성을 보증하거나 이에 따른 책임을 지지 않습니다.</span><span>· 오류 제보·수정 문의: 한국투자증권 구조화금융부 황상철 차장 (<a href="mailto:hwangsc@koreainvestment.com">hwangsc@koreainvestment.com</a>)</span></span></span></div></div>
+
+<main><div class="wrap">
+
+<section id="docs">
+  <div class="sh"><h2>편입안내 요약</h2><span class="tag real">안내자료 기준</span><p>신보 P-CBO 편입추천 프로그램 안내(2026.7)와 2026년 하반기 제도 변경 내용을 요약했습니다. 최신 발행금리는 아래 「발행조건」에서 확인하세요.</p></div>
+  <div class="sumgrid">
+    <div class="panel sm"><span class="k">지원 규모</span><b>2026년 4.4조원</b><p>신규 2.8조원, 차환 1.6조원. 하반기에는 약 2.0조원(신규 1.3조, 차환 0.7조)을 8~11월에 나눠 발행합니다.</p></div>
+    <div class="panel sm"><span class="k">발행 형태</span><b>3년 만기 사모사채</b><p>고정금리, 3개월 이자후급. 편입기업은 발행금액의 일정 비율을 후순위채로 매입합니다. 인수수수료 20bp, 발행제비용은 별도입니다.</p></div>
+    <div class="panel sm"><span class="k">금리 구조</span><b>기준금리 + 가산금리 + 후순위 인수</b><p>대기업은 등급민평(BBB+ 이하는 A- 등급민평에 가산), 중견·중소기업은 AAA 3년 등급민평이 기준입니다. 개별민평이 있는 대기업은 개별민평을 씁니다.</p></div>
+    <div class="panel sm"><span class="k">편입 한도</span><b>대기업 최대 1,500억원</b><p>대기업 A급 이상 1,500억 ~ BB- 300억, 중견기업 AA-~A- 1,050억 ~ BB- 150억원. 등급이 낮을수록 한도가 줄어듭니다.</p></div>
+    <div class="panel sm"><span class="k">2026 하반기 변경</span><b>금리·후순위 부담 완화</b><p>대기업 금리체계 변경, 중소기업 K1~K6 가산금리 10bp 인하, 후순위 인수비율 완화 및 대·중견 체계 통합, 비수도권 제조업 등 금리우대(최대 20bp) 대상 확대.</p></div>
+    <div class="panel sm"><span class="k">신청 절차</span><b>희망월 전월 W-2주까지</b><p>편입 신청서와 신용평가서를 주간사를 통해 제출합니다. 신용평가 3사 회사채 등급과 Full Report가 필요하며, 평가에 3~4주가 걸립니다.</p></div>
+  </div>
+  <div class="sh" style="margin-top:8px"><h3 style="font-size:15px">원문 자료</h3><p>원본 PDF는 새 탭에서 열립니다.</p></div>
+  <div class="docs" id="docs-list"></div>
+</section>
+
+<section id="terms">
+  <div class="sh"><h2>편입조건·발행금리 기준</h2><span class="tag real">실제 자료</span></div>
+  <div class="flow" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="panel step"><span class="k">P-CBO · SPC 방식</span><h3>유동화회사보증 채무증권</h3><p>주간사가 편입기업 회사채를 인수해 유동화회사(SPC)에 넘기고, SPC가 신보 보증을 받아 유동화증권을 발행합니다. 증권신고서가 DART에 공시됩니다. 아래 등급별 조건표가 이 방식 기준입니다.</p></div>
+    <div class="panel step"><span class="k">P-CBS · 직접발행</span><h3>신보 유동화수익증권</h3><p>2026년부터 신보가 회사채를 고유계정으로 직접 인수해 신탁계정에 자기신탁하고 수익증권을 발행합니다. 선순위 AAA(sf)는 신보가 지급보증하고, 후순위는 편입기업이 매입합니다. 특수채로 분류되며 증권신고서 제출이 면제됩니다. 2026년 3회 발행. <b>편입조건은 아직 제공되지 않았습니다.</b></p></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>만기·형태</b>3년 만기 사모 회사채, 고정금리</div>
+    <div class="fact"><b>이자지급</b>3개월 이자후급</div>
+    <div class="fact"><b>후순위채</b>발행금액의 일정 비율을 발행사가 매입</div>
+    <div class="fact"><b>부대비용</b>인수수수료 20bp, 발행제비용 별도</div>
+    <div class="fact"><b>연대보증</b>BBB- 이상(상장사 BB+ 이상)은 면제 가능</div>
+    <div class="fact"><b>차환 조건</b>대기업 전액 상환, 중견기업 30% 내외 상환 후 차환</div>
+  </div>
+  <div class="panel">
+    <div class="tsel"><label for="tver">기준 시점</label><select id="tver"><option value="new">신보2026제22차 · 기준금리 2026.11.25 종가 (최신)</option><option value="old">7.21 편입안내 붙임2 · 기준금리 4.385% (참고)</option></select><span class="pill" id="tbadge"></span></div>
+    <div class="tabs" role="tablist" id="ttabs"></div>
+    <div class="tscroll"><table id="ttable"></table></div>
+    <p class="note" id="tnote" style="padding:10px 12px"></p>
+  </div>
+</section>
+
+<section id="companies">
+  <div class="sh"><h2>편입기업 현황</h2><span class="tag real js-srctag">DART 공시</span><p>금액 단위 억원 · 잔액 기준일은 오른쪽 위 필터에서 바꿀 수 있습니다 · 행을 누르면 기업별 발행 이력과 DART 원문 링크가 팝업으로 열립니다.</p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="filters">
+    <label class="q">기업명·업종·양도증권사 검색<input type="search" id="f-q" placeholder="예: 정밀, 자동차부품, NH"></label>
+    <label>상품<select id="f-prod"><option value="">전체</option><option>P-CBO</option><option>P-CBO(해외)</option><option>P-CBS</option></select></label>
+    <label>기업구분<select id="f-size"><option value="">전체</option><option>대기업</option><option>중견기업</option><option>중소기업</option></select></label>
+    <label>발행연도<select id="f-year"><option value="">전체</option></select></label>
+    <label>신규/연장<select id="f-type"><option value="">전체</option><option>신규</option><option>연장</option></select></label>
+    <label>자산구분<select id="f-kind"><option value="">전체</option></select></label>
+    <label>상태<select id="f-status"><option value="">전체</option><option>잔액보유</option><option>차환완료</option><option>상환완료</option><option>발행예정</option></select></label>
+    <label>잔액 기준일<input type="date" id="f-asof" value="2026-11-30" min="2023-09-01" max="2030-12-31"></label>
+    <button class="ghost" id="f-reset" type="button">초기화</button>
+  </div>
+  <div class="split">
+    <div class="panel">
+      <div class="tscroll"><table id="tbl"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+      <div class="tfoot"><span id="count"></span><label class="sub" for="per" style="display:flex;gap:6px;align-items:center">한 페이지에 <select id="per"><option>30</option><option>50</option><option>100</option></select>건</label><span class="pager"><button class="ghost" id="prev" type="button">이전</button><span id="pg" class="mono"></span><button class="ghost" id="next" type="button">다음</button></span></div>
+    </div>
+  </div>
+  <div class="modal" id="modal" hidden><aside class="panel detail" id="detail" role="dialog" aria-modal="true" aria-label="기업 상세"></aside></div>
+</section>
+
+<section id="rounds">
+  <div class="sh"><h2>회차별 요약</h2><span class="tag real js-srctag">DART 공시</span><p>위 필터가 그대로 적용됩니다. 차트는 발행월 기준, 표는 유동화전문회사(회차) 기준입니다.</p></div>
+  <div class="charts">
+    <div class="panel chart"><h3>발행월별 편입금액 (억원)</h3><div class="legend" id="lg1"></div><div id="ch1"></div></div>
+    <div class="panel chart"><h3>등급별 현재 잔액 (억원)</h3><div class="legend"><span>잔액보유 건만 집계</span><span><span class="dot" style="background:var(--accent)"></span>외부등급(대·중견)</span><span><span class="dot" style="background:var(--c-sme)"></span>신보 K등급(중소)</span><span>막대에 마우스를 올리면 금액이 보입니다</span></div><div id="ch2"></div></div>
+  </div>
+  <div class="panel"><div class="tscroll" style="max-height:440px;overflow-y:auto"><table><thead><tr><th>유동화전문회사(회차)</th><th>신규/차환</th><th>발행일</th><th>구조</th><th class="n">편입기업</th><th class="n">발행금액</th><th class="n">현재 잔액</th><th class="n">가중평균 금리</th><th>상태</th></tr></thead><tbody id="rtbody"></tbody></table></div></div>
+
+  <div class="sh" style="margin-top:8px"><h3 style="font-size:15px">P-CBS 직접발행 내역 (2026년)</h3><span class="tag real">실제 자료</span><p>출처: DART 신용보증기금 자산양도등의 등록신청서·자산유동화계획(정정) 첨부 명세서. 회차 총액은 IM(2026.11)의 발행계획과 일치합니다. 편입기업별 내역은 위 표에서 상품을 P-CBS로 고르면 볼 수 있습니다.</p></div>
+  <div class="panel"><div class="tscroll"><table><thead><tr><th>회차</th><th>기초자산 발행일</th><th>대상</th><th class="n">발행금액(억원)</th><th>구성</th><th class="n">편입기업</th></tr></thead>
+  <tbody>
+   <tr style="cursor:default"><td class="mono"><b>2026-1</b></td><td class="mono">2026-06-29</td><td>대·중견</td><td class="n">2,690</td><td class="sub">자산양도등록 기준, 기업명 공개</td><td class="n">13개사</td></tr>
+   <tr style="cursor:default"><td class="mono"><b>2026-2</b></td><td class="mono">2026-10-26</td><td>대·중견</td><td class="n">2,700</td><td class="sub">자산양도등록 기준, 기업명 마스킹</td><td class="n">11개사</td></tr>
+   <tr style="cursor:default"><td class="mono"><b>2026-3</b></td><td class="mono">2026-11-23</td><td>대·중견</td><td class="n">2,110</td><td class="sub">자산유동화계획(정정) 기준, 양도등록 전, 기업명 마스킹. 증권: 선순위 2,069 AAA(sf) 3년 · 후순위 41 C(sf) 3년 7개월, 발행 11.24</td><td class="n">15개사</td></tr>
+  </tbody></table></div></div>
+</section>
+
+
+
+<section id="data">
+  <div class="sh"><h2>자료 출처 및 유의사항</h2></div>
+  <div class="panel srcbox">
+    <p>이 페이지의 편입기업·발행조건 정보는 금융감독원 전자공시시스템(DART)의 신보 P-CBO 유동화전문회사 공시, 신용보증기금 명의 자산유동화계획·자산양도 등록 공시, 신용보증기금 및 주간사 안내자료 등 공개된 자료를 수집해 정리·요약한 것입니다.</p>
+    <ul>
+      <li>공시 원문을 옮기고 가공·요약하는 과정에서 누락이나 오류가 있을 수 있습니다. 정확한 내용은 반드시 DART 공시 원문과 신용보증기금 자료로 확인해 주세요.</li>
+      <li>잔액은 실제 상환 자료가 아니라 만기일과 신규·차환 관계로 계산한 추정치이며, 중도상환 등은 반영되지 않습니다.</li>
+      <li>일부 기업명은 공시에서 가려져 있어 별도 자료로 보완했습니다.</li>
+      <li>본 자료는 참고용이며, 내용의 정확성을 보증하거나 이를 근거로 한 판단·거래에 대해 책임을 지지 않습니다.</li>
+    </ul>
+    <p class="sub">오류 제보·수정 문의: 한국투자증권 구조화금융부 황상철 차장 (<a href="mailto:hwangsc@koreainvestment.com">hwangsc@koreainvestment.com</a>)</p>
+  </div>
+</section>
+
+</div></main>
+<footer><div class="wrap">자료: DART 전자공시시스템 등 공개 자료를 수집·요약 · 오류가 있을 수 있으며 참고용입니다.</div></footer>
+
+<script>
+let SAMPLE = [], DATA = [], SRC = null;
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('ko-KR');
+const SIZE_COLOR = {"대기업":"var(--c-big)","중견기업":"var(--c-mid)","중소기업":"var(--c-sme)"};
+const st = {q:"",prod:"",size:"",year:"",kind:"",type:"",status:"",sort:"issueDate",dir:-1,page:0,sel:null};
+let PER = 30;
+
+// filters
+function assetOpts(){const s=$('#f-kind');s.innerHTML='<option value="">전체</option>';[...new Set(DATA.map(r=>r.assetType).filter(Boolean))].sort().forEach(y=>{const o=document.createElement('option');o.textContent=y;s.append(o)});s.value=st.kind}
+function years(){assetOpts();const s=$('#f-year');s.innerHTML='<option value="">전체</option>';[...new Set(DATA.map(r=>r.issueDate.slice(0,4)))].sort().reverse().forEach(y=>{const o=document.createElement('option');o.textContent=y;s.append(o)});s.value=st.year}
+years();
+const bind=(id,k)=>$(id).addEventListener('input',e=>{st[k]=e.target.value;st.page=0;render()});
+bind('#f-q','q');bind('#f-prod','prod');bind('#f-size','size');bind('#f-year','year');bind('#f-kind','kind');bind('#f-status','status');bind('#f-type','type');
+$('#f-reset').onclick=()=>{Object.assign(st,{q:"",prod:"",size:"",year:"",kind:"",type:"",status:"",page:0});['#f-q','#f-prod','#f-size','#f-year','#f-kind','#f-type','#f-status'].forEach(i=>$(i).value="");render()};
+$('#per').addEventListener('change',e=>{PER=+e.target.value;st.page=0;render()});
+$('#prev').onclick=()=>{st.page--;render()};$('#next').onclick=()=>{st.page++;render()};
+
+function filtered(){
+  const q=st.q.trim().toLowerCase();
+  return DATA.filter(r=>(!q||[r.company,r.industry,r.underwriter,r.grade,r.isin,r.corpNo,r.spc,r.assetType].join(' ').toLowerCase().includes(q))
+    &&(!st.prod||r.product===st.prod)&&(!st.size||r.size===st.size)&&(!st.year||r.issueDate.startsWith(st.year))
+    &&(!st.kind||r.assetType===st.kind)&&(!st.type||r.kind===st.type)&&(!st.status||r.status===st.status));
+}
+const COLS=[["company","기업명"],["size","구분"],["product","상품"],["kind","신규/연장"],["spc","회차"],["grade","등급"],["amount","발행금액","n"],["balance","잔액","n"],["rate","발행금리","n"],["issueDate","발행일"],["maturity","만기일"],["status","상태"]];
+function head(){
+  $('#thead').innerHTML=COLS.map(([k,l,c])=>`<th class="${c||''}" aria-sort="${st.sort===k?(st.dir>0?'ascending':'descending'):'none'}"><button data-k="${k}">${l}${st.sort===k?(st.dir>0?' ▲':' ▼'):''}</button></th>`).join('');
+  $('#thead').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.dir=st.sort===k?-st.dir:(['amount','balance','rate','issueDate','maturity'].includes(k)?-1:1);st.sort=k;render()});
+}
+const sum=a=>a.reduce((s,r)=>s+r.amount,0);
+function kpis(rows){
+  const cos=new Set(rows.map(r=>r.company)).size, amt=rows.filter(r=>r.status!=='발행예정').reduce((a,r)=>a+r.amount,0);
+  const live=rows.filter(r=>r.status==='잔액보유'), bal=live.reduce((a,r)=>a+r.balance,0);
+  $('#kpis').innerHTML=[
+    ["편입기업",fmt(cos),"개사",`편입 ${fmt(rows.length)}건`],
+    ["누적 발행금액",fmt(Math.round(amt)),"억원",`신규 ${fmt(Math.round(sum(rows.filter(r=>r.kind==='신규'&&r.status!=='발행예정'))))} · 연장 ${fmt(Math.round(sum(rows.filter(r=>r.kind==='연장'&&r.status!=='발행예정'))))}억원`],
+    [`잔액 (${ASOF})`,fmt(Math.round(bal)),"억원",`${fmt(live.length)}건 · 차환으로 대체된 ${fmt(rows.filter(r=>r.status==='차환완료').length)}건 제외`]
+  ].map(([l,v,u,s])=>`<div class="kpi"><span class="l">${l}</span><span class="v">${v}${u?`<small>${u}</small>`:''}</span><span class="s">${s}</span></div>`).join('');
+}
+function table(rows){
+  rows=[...rows].sort((a,b)=>{const x=a[st.sort],y=b[st.sort];return (x>y?1:x<y?-1:0)*st.dir});
+  const pages=Math.max(1,Math.ceil(rows.length/PER)); st.page=Math.min(Math.max(0,st.page),pages-1);
+  const slice=rows.slice(st.page*PER,st.page*PER+PER);
+  $('#tbody').innerHTML=slice.length?slice.map(r=>`<tr data-id="${r.id}" tabindex="0" class="${selMatch(r)?'sel':''}">
+    <td><span class="co">${r.company}</span><div class="sub">${[r.industry,r.underwriter].filter(Boolean).join(' · ')}</div></td>
+    <td><span class="dot" style="background:${SIZE_COLOR[r.size]}"></span>${r.size}</td><td>${r.product}<div class="sub">${r.assetType||r.structure||''}</div></td><td><span class="pill kd-${r.kind}">${r.kind}</span><div class="sub">${r.tenor?r.tenor+'년물':''}</div></td>
+    <td class="mono">${(r.spc||r.round).replace(/^신보/,'').replace(/유동화전문\(유\)$/,'')}</td><td class="mono">${r.grade}</td><td class="n">${fmt(r.amount)}</td><td class="n">${r.balance?fmt(r.balance):'-'}</td>
+    <td class="n">${r.rate.toFixed(3)}%</td><td class="mono">${r.issueDate}</td><td class="mono">${r.maturity}</td><td><span class="pill st-${r.status}">${r.status}</span></td></tr>`).join('')
+    :`<tr><td colspan="12" class="empty" style="padding:24px">조건에 맞는 편입 내역이 없습니다. 필터를 줄이거나 초기화해 보세요.</td></tr>`;
+  $('#tbody').querySelectorAll('tr[data-id]').forEach(tr=>{const go=()=>{const r=DATA.find(r=>r.id===tr.dataset.id);st.sel=r.masked?'id:'+r.id:r.company;LASTROW=tr;detail();tr.classList.add('sel')};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
+  $('#count').textContent=`${fmt(rows.length)}건 중 ${rows.length?st.page*PER+1:0}–${st.page*PER+slice.length}`;
+  $('#pg').textContent=`${st.page+1} / ${pages}`; $('#prev').disabled=st.page===0; $('#next').disabled=st.page>=pages-1;
+}
+let LASTROW=null;
+function closeDetail(){st.sel=null;detail();table(filtered())}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeDetail()});
+const selMatch=r=>st.sel&&(st.sel.startsWith('id:')?r.id===st.sel.slice(3):r.company===st.sel);
+function detail(){
+  const el=$('#detail'),m=$('#modal'); if(!st.sel||!DATA.some(selMatch)){if(!m.hidden){m.hidden=true;document.body.classList.remove('noscroll');if(LASTROW)LASTROW.focus()}return}
+  const wasHidden=m.hidden;m.hidden=false;document.body.classList.add('noscroll');
+  const h=DATA.filter(selMatch).sort((a,b)=>a.issueDate<b.issueDate?1:-1), r=h[0];
+  const bal=h.reduce((a,x)=>a+x.balance,0);
+  el.innerHTML=`<div class="dhead"><span class="tag real">${r.source||''}</span><button type="button" class="xbtn" id="d-close" aria-label="닫기">×</button></div><h3>${r.company}</h3>
+   <dl><dt>기업구분</dt><dd>${r.size}</dd><dt>업종</dt><dd>${r.industry||'-'}</dd><dt>최근 신용등급</dt><dd class="mono">${r.grade}${r.extGrade&&r.extGrade!==r.grade?` (외부 ${r.extGrade})`:''}</dd>
+   <dt>잔액</dt><dd class="mono">${fmt(Math.round(bal*10)/10)}억원</dd><dt>잔액 기준일</dt><dd class="mono">${ASOF}</dd><dt>법인등록번호</dt><dd class="mono">${r.corpNo||'-'}</dd><dt>${r.product==='P-CBS'?'대표주관회사':'양도증권사'}</dt><dd>${r.underwriter||'-'}</dd><dt>출처</dt><dd>${r.source||'-'}</dd></dl>${r.masked?'<p class="note">공시에서 기업명이 가려진 건이라 같은 표기의 다른 기업과 섞이지 않도록 이 건만 표시합니다.</p>':''}
+   <b style="font-size:13px">발행 이력 (${h.length}건)</b>
+   <div class="hist">${h.map(x=>`<div class="h"><span><span class="mono">${x.issueDate}</span> ${x.product} ${x.kind||''} ${x.tenor?x.tenor+'년':''}<br><span class="sub">만기 ${x.maturity} · ${[x.assetType,x.underwriter].filter(Boolean).join(' · ')}</span><br><span class="sub">${x.spc||''}${x.url?` · <a href="${x.url}" target="_blank" rel="noopener">DART 원문</a>`:''}</span>${x.refOf&&BYID[x.refOf]?`<br><span class="link">← ${BYID[x.refOf].issueDate} 발행 ${fmt(BYID[x.refOf].amount)}억을 차환 (${fmt(Math.round((BYID[x.refOf].amount-x.amount)*10)/10)}억 상환)</span>`:x.kind==='연장'?'<br><span class="sub">연장 전 원 발행분은 자료 범위(2020.1~) 밖</span>':''}${x.refBy&&BYID[x.refBy]?`<br><span class="link">→ ${BYID[x.refBy].issueDate} 차환으로 ${fmt(BYID[x.refBy].amount)}억 연장</span>`:''}${x.note?`<br><span class="sub">${x.note}</span>`:''}</span><span style="text-align:right"><span class="mono">${fmt(x.amount)}억</span><br><span class="mono sub">${x.rate.toFixed(3)}%</span> <span class="pill st-${x.status}">${x.status}</span></span></div>`).join('')}</div>`;
+  $('#d-close').onclick=closeDetail; if(wasHidden){el.scrollTop=0;$('#d-close').focus()}
+}
+function svgBars(rows){
+  const rs=[...new Set(DATA.map(r=>r.round))].sort(), sizes=["대기업","중견기업","중소기업"];
+  const agg=rs.map(k=>{const o={k};sizes.forEach(s=>o[s]=rows.filter(r=>r.round===k&&r.size===s).reduce((a,r)=>a+r.amount,0));o.t=sizes.reduce((a,s)=>a+o[s],0);return o});
+  const max=Math.max(100,...agg.map(a=>a.t)), step=niceStep(max), top=Math.ceil(max/step)*step;
+  const W=Math.max(320,Math.round($('#ch1').clientWidth||680)),H=270,L=48,R=8,T=12,B=46,cw=(W-L-R)/rs.length,bw=Math.min(28,cw*.7),every=Math.ceil(rs.length/Math.max(6,Math.floor(W/60))),y=v=>T+(H-T-B)*(1-v/top);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="회차별 발행금액 누적 막대">`;
+  for(let v=0;v<=top;v+=step)s+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+3}" text-anchor="end">${fmt(v)}</text>`;
+  agg.forEach((a,i)=>{let base=0;const x=L+cw*i+(cw-bw)/2;
+    sizes.forEach(sz=>{if(!a[sz])return;s+=`<rect x="${x}" y="${y(base+a[sz])}" width="${bw}" height="${y(base)-y(base+a[sz])}" fill="${SIZE_COLOR[sz]}"><title>${a.k} ${sz} ${fmt(Math.round(a[sz]))}억원 (합계 ${fmt(Math.round(a.t))}억원)</title></rect>`;base+=a[sz]});
+    if(a.t&&rs.length<=16)s+=`<text class="lbl" x="${x+bw/2}" y="${y(a.t)-4}" text-anchor="middle">${fmt(a.t)}</text>`;
+    if(i%every===0)s+=`<text x="${x+bw/2}" y="${H-B+14}" text-anchor="middle">${a.k.slice(2,4)}.${a.k.slice(5,7)}</text>`+(a.k.includes('직접')?`<text x="${x+bw/2}" y="${H-B+26}" text-anchor="middle">직접</text>`:'');});
+  s+=`<text x="${L}" y="${H-2}">발행월 (연.월) · 막대에 마우스를 올리면 금액이 보입니다</text></svg>`;
+  $('#ch1').innerHTML=s;
+  $('#lg1').innerHTML=sizes.map(z=>`<span><span class="dot" style="background:${SIZE_COLOR[z]}"></span>${z}</span>`).join('');
+}
+function niceStep(m){const r=m/4,p=Math.pow(10,Math.floor(Math.log10(r)));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x>=r)}
+const GORDER=["AAA","AA+","AA","AA-","A+","A","A0","A-","BBB+","BBB","BBB-","BB+","BB","BB-","B+","B","B-","K0","K1","K2","K3","K4","K5","K6","K7","K8","K9","K10","K11","K12","K13","K14","K15","미상"];
+function svgGrades(rows){
+  const live=rows.filter(r=>r.status==='잔액보유'), g={};
+  live.forEach(r=>g[r.grade]=(g[r.grade]||0)+r.balance);for(const k in g)g[k]=Math.round(g[k]);
+  const ks=[...GORDER.filter(k=>g[k]),...Object.keys(g).filter(k=>!GORDER.includes(k)).sort()]; if(!ks.length){$('#ch2').innerHTML='<p class="empty">잔액보유 건이 없습니다.</p>';return}
+  const max=Math.max(...ks.map(k=>g[k])),step=niceStep(max),top=Math.ceil(max/step)*step;
+  const W=Math.max(320,Math.round($('#ch2').clientWidth||680)),H=230,L=48,R=8,T=18,B=30,cw=(W-L-R)/ks.length,bw=Math.min(36,cw*.7),y=v=>T+(H-T-B)*(1-v/top),narrow=cw<34;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="등급별 잔액 세로 막대">`;
+  for(let v=0;v<=top;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  ks.forEach((k,i)=>{const x=L+i*cw+(cw-bw)/2;s+=`<rect x="${x}" y="${y(g[k])}" width="${bw}" height="${Math.max(1,y(0)-y(g[k]))}" rx="2" fill="${k==='미상'?'var(--off)':k.startsWith('K')?'var(--c-sme)':'var(--accent)'}"><title>${k} ${fmt(g[k])}억원</title></rect>`+(narrow?'':`<text class="lbl" x="${x+bw/2}" y="${y(g[k])-4}" text-anchor="middle">${fmt(g[k])}</text>`)+`<text x="${x+bw/2}" y="${H-B+14}" text-anchor="middle">${k}</text>`});
+  $('#ch2').innerHTML=s+'</svg>';
+}
+function roundTable(rows){
+  const by={};rows.forEach(r=>{const k=r.spc||r.round;(by[k]=by[k]||[]).push(r)});
+  const ks=Object.keys(by).sort((a,b)=>by[a][0].issueDate<by[b][0].issueDate?1:by[a][0].issueDate>by[b][0].issueDate?-1:a<b?1:-1);
+  $('#rtbody').innerHTML=ks.map(k=>{const x=by[k];
+    const amt=x.reduce((a,r)=>a+r.amount,0),bal=x.reduce((a,r)=>a+r.balance,0),wr=amt?x.reduce((a,r)=>a+r.rate*r.amount,0)/amt:0;
+    const stt=x.some(r=>r.status==='발행예정')?'발행예정':x.some(r=>r.status==='잔액보유')?'잔액보유':'상환완료';
+    const ks2=[...new Set(x.map(r=>r.kind))],lbl=ks2.length>1?'신규·차환':ks2[0]==='연장'?'차환':'신규';
+    return `<tr style="cursor:default"><td>${k}</td><td><span class="pill kd-${lbl==='신규'?'신규':'연장'}">${lbl}</span></td><td class="mono">${x[0].issueDate}</td><td>${[...new Set(x.map(r=>r.structure))].join('·')}</td><td class="n">${new Set(x.map(r=>r.company)).size}</td><td class="n">${fmt(Math.round(amt))}</td><td class="n">${bal?fmt(Math.round(bal)):'-'}</td><td class="n">${wr.toFixed(2)}%</td><td><span class="pill st-${stt}">${stt}</span></td></tr>`}).join('')||'<tr><td colspan="9" class="empty">해당 회차가 없습니다.</td></tr>';
+}
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const rows=filtered();svgBars(rows);svgGrades(rows)},150)});
+function render(){srcUI();engStats();const rows=filtered();head();kpis(rows);table(rows);detail();svgBars(rows);svgGrades(rows);roundTable(rows)}
+// ---- 잔액 재계산 ----
+// 만기 3년 = 신규, 2년 = 차환(기존 발행분 일부 상환 후 연장). 차환 건은 같은 기업의 직전 발행분 중
+// 만기일이 차환 발행일 ±45일 안에 있는 건과 연결하고, 그 직전 발행분은 차환 발행일에 잔액 0이 된다.
+let ASOF='2026-11-30', BYID={}, DUPS=0;
+const dms=s=>Date.parse(s+'T00:00:00Z');
+function prepare(arr){
+  const seen=new Set(),out=[];DUPS=0;
+  arr.forEach(r=>{
+    r.tenor=r.issueDate&&r.maturity?Math.round((dms(r.maturity)-dms(r.issueDate))/(365.25*864e5)):null;
+    if(r.kind==='차환')r.kind='연장';
+    if(r.kind!=='신규'&&r.kind!=='연장')r.kind=r.tenor!=null&&r.tenor<=2?'연장':'신규';
+    delete r.refBy;delete r.refOf;r.endDate=r.maturity;
+    const k=!r.masked&&[r.company,r.issueDate,r.maturity,r.amount,r.rate,r.underwriter].join('|');
+    if(k&&seen.has(k)){DUPS++;return} if(k)seen.add(k); out.push(r)});
+  const by={};out.forEach(r=>{if(!r.masked)(by[r.company]=by[r.company]||[]).push(r)});
+  Object.values(by).forEach(list=>{
+    list.sort((a,b)=>a.issueDate<b.issueDate?-1:1);
+    list.filter(s=>s.kind==='연장').forEach(s=>{
+      let best=null,bd=46*864e5;
+      list.forEach(p=>{if(p===s||p.refBy||p.issueDate>=s.issueDate||!p.maturity)return;const g=Math.abs(dms(p.maturity)-dms(s.issueDate));if(g<bd){bd=g;best=p}});
+      if(best){best.refBy=s.id;s.refOf=best.id;if(s.issueDate<best.endDate)best.endDate=s.issueDate}
+    });
+  });
+  BYID={};out.forEach(r=>BYID[r.id]=r);
+  return out;
+}
+function recompute(){
+  DATA.forEach(r=>{
+    if(r.issueDate>ASOF)r.status='발행예정';
+    else if(r.endDate&&ASOF>=r.endDate)r.status=r.refBy?'차환완료':'상환완료';
+    else r.status='잔액보유';
+    r.balance=r.status==='잔액보유'?(r.apiBalance!=null?r.apiBalance:r.amount):0;
+  });
+}
+function engStats(){const e=$('#eng-stats');if(!e)return;const l=DATA.filter(r=>r.refOf).length,c=DATA.filter(r=>r.kind==='연장').length;e.textContent=`현재 데이터: 연장 ${fmt(c)}건 중 ${fmt(l)}건이 자료 안의 직전 발행분과 연결됐고, 나머지는 원 발행분이 2020년 1월 이전이라 자료에 없습니다. 중복 제거 ${DUPS}건.`}
+function reload(arr){DATA=prepare(arr);recompute()}
+$('#f-asof').addEventListener('change',e=>{if(!e.target.value)return;ASOF=e.target.value;recompute();st.page=0;render()});
+// ---- data import ----
+const TODAY='2026-11-30';
+const FIELDS=[
+ ["company","기업명",["기업명","편입기업","편입기업명","발행회사","발행인","발행인명","회사명","법인명"],"DART·신보 엑셀",true],
+ ["corpNo","법인등록번호",["법인등록번호","법인번호","사업자등록번호","crno"],"DART·금융위 API",false],
+ ["isin","ISIN",["ISIN","isinCd","표준코드","종목코드","채권코드"],"금융위 API",false],
+ ["spc","유동화회사",["유동화회사","유동화회사명","유동화회사(회차)","spc","spc명"],"DART",false],
+ ["round","회차",["회차","발행회차","편입회차"],"DART·신보 엑셀",false],
+ ["product","상품",["상품","상품구분","유형"],"신보 엑셀",false],
+ ["size","기업구분",["기업구분","기업규모","규모"],"신보 엑셀",false],
+ ["structure","구조",["구조","발행구조","spc/신탁"],"신보 엑셀",false],
+ ["kind","편입구분",["편입구분","신규/차환","신규차환"],"신보 엑셀",false],
+ ["grade","신용등급",["신용등급","등급","회사채등급"],"DART·신보 엑셀",false],
+ ["amount","발행금액",["발행금액","편입금액","발행액","발행금액(억원)","편입금액(억원)"],"DART·금융위 API",true],
+ ["balance","잔액",["잔액","채권잔액","편입잔액","잔액(억원)","잔액(억원,추정)","bondbal"],"금융위 API",false],
+ ["rate","발행금리",["발행금리","발행금리(%)","표면이율","금리","이자율","bondsrfcinrt"],"DART·금융위 API",false],
+ ["issueDate","발행일",["발행일","발행일자","기표일자","bondissudt"],"DART·금융위 API",true],
+ ["maturity","만기일",["만기일","만기일자","bondexprdt"],"DART·금융위 API",false],
+ ["underwriter","양도증권사",["양도증권사","양도인","주간사","추천주간사","인수인","대표주관회사"],"DART·신보 엑셀",false],
+ ["industry","업종",["업종","산업"],"신보 엑셀",false],
+ ["region","지역",["지역","소재지"],"신보 엑셀",false],
+ ["assetType","자산구분",["자산구분","자산유형"],"DART",false],
+ ["extGrade","외부신용등급",["외부신용등급","외부등급"],"DART",false],
+ ["note","비고",["비고"],"DART",false],
+ ["url","DART 원문 링크",["출처(dart)","출처","url","dart링크"],"DART",false],
+ ["balanceAsOf","잔액 기준일",["기준일","기준일자","잔액기준일","basdt"],"금융위 API",false]
+];
+const norm=s=>String(s??'').toLowerCase().replace(/\s|_/g,'');
+function mapHeader(h){const n=norm(h).replace(/\(원\)$/,'');return FIELDS.find(f=>f[2].some(a=>norm(a)===n))}
+function toDate(v){if(v==null||v==='')return'';if(v instanceof Date)return v.toISOString().slice(0,10);
+  if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}
+  const s=String(v).replace(/[^\d]/g,'');return s.length===8?`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6)}`:String(v)}
+const toNum=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[,%\s]/g,''));return isNaN(n)?null:n};
+function rowsFromSheet(rows){
+  const hdr=Object.keys(rows[0]||{}),map={},won={};
+  hdr.forEach(h=>{const f=mapHeader(h);if(f&&!map[f[0]]){map[f[0]]=h;won[f[0]]=/\(원\)\s*$/.test(h)}});
+  const out=rows.map((r,i)=>{const o={};for(const k in map)o[k]=r[map[k]];
+    ['amount','balance','rate'].forEach(k=>{if(k in o){o[k]=toNum(o[k]);if(won[k]&&o[k]!=null)o[k]=Math.round(o[k]/1e8)}});
+    ['issueDate','maturity','balanceAsOf'].forEach(k=>{if(k in o)o[k]=toDate(o[k])});
+    return o});
+  return {map,out,unmapped:hdr.filter(h=>!mapHeader(h))};
+}
+function finalize(o,i,src){
+  const r=Object.assign({id:'U'+(i+1),company:'',size:'미분류',industry:'',region:'',product:'P-CBO',structure:'',kind:'',grade:'',amount:0,balance:null,rate:null,underwriter:'',corpNo:'',isin:'',spc:'',source:src,balanceAsOf:''},o);
+  r.company=String(r.company||'').trim(); r.amount=r.amount||0; r.rate=r.rate??0;
+  if(!r.maturity&&r.issueDate){const d=new Date(r.issueDate);if(!isNaN(d)){d.setFullYear(d.getFullYear()+3);r.maturity=d.toISOString().slice(0,10)}}
+  if(!r.round)r.round=(r.issueDate||'').slice(0,7);
+  r.product=/cbs|수익증권|직접/i.test(String(r.product))?'P-CBS':/해외|글로벌/.test(String(r.product)+r.spc)?'P-CBO(해외)':'P-CBO';
+  r.size=({'중소':'중소기업','중견':'중견기업','대':'대기업'})[r.size]||r.size||'미분류';
+  r.grade=r.grade||'미상';
+  r.status=r.issueDate>TODAY?'발행예정':((r.maturity&&r.maturity<=TODAY)||r.balance===0?'상환완료':'잔액보유');
+  if(r.balance==null)r.balance=r.status==='잔액보유'?r.amount:0;
+  if(r.status!=='잔액보유')r.balance=0;
+  return r;
+}
+function srcUI(){}
+try{localStorage.removeItem('pcbo-import-v12')}catch(e){}
+years();
+
+$('#tbody').innerHTML='<tr><td colspan="12" class="empty" style="padding:24px">DART 편입기업 데이터를 불러오는 중입니다…</td></tr>';
+fetch('data/pcbo-dart.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{d=d.map(r=>Object.assign({corpNo:'',isin:'',region:'',underwriter:'',assetType:'',industry:'',extGrade:'',masked:false,note:'',url:'',kind:'',spc:'',source:'DART',balanceAsOf:'추정',balance:0,status:'',round:(r.issueDate||'').slice(0,7)},r));SAMPLE=d;reload(SRC?DATA:d);years();render()}).catch(err=>{$('#tbody').innerHTML=`<tr><td colspan="12" class="empty" style="padding:24px">데이터 파일을 불러오지 못했습니다(${err.message}). 새로고침해 보세요.</td></tr>`});
+
+// terms tables: NEW = 신보2026제22차 CF v1.9 "금리(신규 3년)" (기준 2026-11-25 종가), OLD = 7.21 붙임2
+const TERMS_OLD={
+ "대기업":{cols:["등급","기준금리","가산금리","후순위 인수","조달비용(변경)","현행 대비"],note:"A- 이상은 등급민평, BBB+ 이하는 A- 등급민평에 등급별 가산금리 적용으로 변경. 개별민평 보유 대기업은 개별민평 적용. 한도: A급 이상 1,500억원, BBB+ 1,275억, BBB 1,050억, BBB- 825억, BB+ 600억, BB 450억, BB- 300억.",
+  rows:[["AAA",4.385,0,0.4,4.785,-0.2],["AA+",4.479,0,0.4,4.879,-0.2],["AA",4.516,0,0.4,4.916,-0.2],["AA-",4.570,0,0.4,4.970,-0.2],["A+",4.944,0,0.4,5.344,-0.2],["A",5.216,0,0.4,5.616,-0.2],["A-",5.672,0,0.4,6.072,-0.2],["BBB+",5.672,0.8,0.5,6.972,-1.667],["BBB",5.672,1.6,0.5,7.772,-1.917],["BBB-",5.672,2.4,0.5,8.572,-2.495],["BB+",5.672,3.9,0.8,10.372,-2.395],["BB",5.672,5.4,1.0,12.072,-1.795],["BB-",5.672,6.9,1.2,13.772,-1.595]]},
+ "중견기업":{cols:["등급","기준금리","가산금리","후순위 인수","조달비용(변경)","현행 대비"],note:"기준금리는 AAA 3년물 등급민평. 후순위 인수비율을 대기업과 동일하게 변경. 한도: AA-~A- 1,050억원, BBB+ 900억, BBB 750억, BBB- 600억, BB+ 450억, BB 300억, BB- 150억.",
+  rows:[["AAA",4.385,0,0.4,4.785,0.2],["AA+",4.385,0,0.4,4.785,0.15],["AA",4.385,0,0.4,4.785,0.1],["AA-",4.385,0.1,0.4,4.885,0.1],["A+",4.385,0.2,0.4,4.985,0],["A",4.385,0.3,0.4,5.085,0],["A-",4.385,0.4,0.4,5.185,0],["BBB+",4.385,0.5,0.5,5.385,0],["BBB",4.385,0.6,0.5,5.485,-0.1],["BBB-",4.385,0.7,0.5,5.585,-0.2],["BB+",4.385,1.1,0.8,6.285,-0.1],["BB",4.385,1.5,1.0,6.885,-0.1],["BB-",4.385,1.9,1.2,7.485,-0.1]]},
+ "P-CBS":{none:true,note:"P-CBS(직접발행 유동화수익증권)의 편입조건(한도·가산금리·후순위 인수비율)은 아직 제공되지 않았습니다. 받는 대로 이 탭에 넣겠습니다. 참고로 2026-3 IM의 증권 조건은 선순위 국고채 기준금리 + SP(수요예측으로 확정), 후순위 별도 금리입니다."},
+ "중소기업":{cols:["등급","기준금리","가산금리","후순위 인수","조달비용(변경)","현행 대비"],note:"K1~K6 구간 가산금리 10bp 일괄 인하, 후순위 인수비율 10bp 일괄 인하 및 K4~K6 구간 10bp 추가 인하.",
+  rows:[["K1",4.385,0.2,0.2,4.785,-0.3],["K2",4.385,0.4,0.3,5.085,-0.3],["K3",4.385,0.6,0.4,5.385,-0.3],["K4",4.385,0.8,0.5,5.685,-0.4],["K5",4.385,1.0,0.6,5.985,-0.4],["K6",4.385,1.2,0.7,6.285,-0.4],["K7",4.385,1.7,1.0,7.085,-0.2],["K8",4.385,2.1,1.2,7.685,-0.2],["K9",4.385,2.5,1.4,8.285,-0.2],["K10",4.385,2.9,1.6,8.885,-0.2]]}
+};
+const TERMS_NEW={"대기업": {"rows": [["AAA", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA+", 4.152, 0, 4.152, 0.4, 4.552, -0.327], ["AA", 4.191, 0, 4.191, 0.4, 4.591, -0.325], ["AA-", 4.242, 0, 4.242, 0.4, 4.642, -0.328], ["A+", 4.627, 0, 4.627, 0.4, 5.027, -0.317], ["A", 4.9, 0, 4.9, 0.4, 5.3, -0.316], ["A-", 5.356, 0, 5.356, 0.4, 5.756, -0.316], ["BBB+", 5.356, 0.8, 6.156, 0.5, 6.656, -0.316], ["BBB", 5.356, 1.6, 6.956, 0.5, 7.456, -0.316], ["BBB-", 5.356, 2.4, 7.756, 0.5, 8.256, -0.316], ["BB+", 5.356, 3.9, 9.256, 0.8, 10.056, -0.316], ["BB", 5.356, 5.4, 10.756, 1.0, 11.756, -0.316], ["BB-", 5.356, 6.9, 12.256, 1.2, 13.456, -0.316]], "note": "기준금리 = 등급민평(11.25 종가). A- 이상은 해당 등급민평을 그대로 쓰고, BBB+ 이하는 A- 등급민평(5.356%)에 등급별 가산금리를 더합니다. 일괄가산 0. 개별민평 보유 기업은 개별민평 적용."}, "중견기업": {"rows": [["AAA", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA+", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA-", 4.057, 0.1, 4.157, 0.4, 4.557, -0.328], ["A+", 4.057, 0.2, 4.257, 0.4, 4.657, -0.328], ["A", 4.057, 0.3, 4.357, 0.4, 4.757, -0.328], ["A-", 4.057, 0.4, 4.457, 0.4, 4.857, -0.328], ["BBB+", 4.057, 0.5, 4.557, 0.5, 5.057, -0.328], ["BBB", 4.057, 0.6, 4.657, 0.5, 5.157, -0.328], ["BBB-", 4.057, 0.7, 4.757, 0.5, 5.257, -0.328], ["BB+", 4.057, 1.1, 5.157, 0.8, 5.957, -0.328], ["BB", 4.057, 1.5, 5.557, 1.0, 6.557, -0.328], ["BB-", 4.057, 1.9, 5.957, 1.2, 7.157, -0.328]], "note": "기준금리 = AAA 3년 등급민평 4.057%(11.25 종가), 모든 등급 동일. 가산금리·후순위 인수비율은 7.21 안내와 같습니다."}, "중소기업": {"rows": [["K1", 4.057, 0.2, 4.257, 0.2, 4.457, -0.328], ["K2", 4.057, 0.4, 4.457, 0.3, 4.757, -0.328], ["K3", 4.057, 0.6, 4.657, 0.4, 5.057, -0.328], ["K4", 4.057, 0.8, 4.857, 0.5, 5.357, -0.328], ["K5", 4.057, 1.0, 5.057, 0.6, 5.657, -0.328], ["K6", 4.057, 1.2, 5.257, 0.7, 5.957, -0.328], ["K7", 4.057, 1.7, 5.757, 1.0, 6.757, -0.328], ["K8", 4.057, 2.1, 6.157, 1.2, 7.357, -0.328], ["K9", 4.057, 2.5, 6.557, 1.4, 7.957, -0.328], ["K10", 4.057, 2.9, 6.957, 1.6, 8.557, -0.328], ["K11", 4.057, 3.3, 7.357, null, null, null], ["K12", 4.057, 3.7, 7.757, null, null, null], ["K13", 4.057, 3.7, 7.757, null, null, null], ["K14", 4.057, 3.7, 7.757, null, null, null], ["K15", 4.057, 3.7, 7.757, null, null, null]], "note": "기준금리 = AAA 3년 4.057%(11.25 종가). 외부등급 환산: AA-~BBB- → K1, BB+ → K4, BB → K5, BB- → K6. K11~K15는 원본에 후순위 인수비율이 비어 있어 조달비용을 비워 뒀습니다."}, "여전사": {"rows": [["AAA", 4.057, 0, 4.057, 0.4, 4.457, null], ["AA+", 4.057, 0, 4.057, 0.4, 4.457, null], ["AA", 4.057, 0.1, 4.157, 0.4, 4.557, null], ["AA-", 4.057, 0.2, 4.257, 0.4, 4.657, null], ["A+", 4.057, 0.7, 4.757, 0.4, 5.157, null], ["A", 4.057, 0.9, 4.957, 0.4, 5.357, null], ["A-", 4.057, 1.1, 5.157, 0.4, 5.557, null], ["BBB+", 4.057, 1.6, 5.657, 0.5, 6.157, null], ["BBB", 4.057, 1.9, 5.957, 0.5, 6.457, null], ["BBB-", 4.057, 2.2, 6.257, 0.5, 6.757, null]], "note": "제22차 조건표에 새로 있는 구분입니다(7.21 안내자료에는 없음). 기준금리 4.057%(11.25 종가)."}, "부신사": {"rows": [["AAA", 4.057, 0, 4.057, 3.0, 7.057, null], ["AA+", 4.057, 0, 4.057, 3.0, 7.057, null], ["AA", 4.057, 0, 4.057, 3.0, 7.057, null], ["AA-", 4.057, 0.1, 4.157, 3.0, 7.157, null], ["A+", 4.057, 0.2, 4.257, 3.0, 7.257, null], ["A", 4.057, 0.3, 4.357, 3.0, 7.357, null], ["A-", 4.057, 0.4, 4.457, 3.0, 7.457, null], ["BBB+", 4.057, 0.5, 4.557, 3.0, 7.557, null], ["BBB", 4.057, 0.6, 4.657, 3.0, 7.657, null], ["BBB-", 4.057, 0.7, 4.757, 3.0, 7.757, null]], "note": "제22차 조건표에 새로 있는 구분입니다. 가산금리는 중견기업과 같고 후순위 인수비율이 3.0%로 높습니다. 기준금리 4.057%(11.25 종가)."}, "P-CBS": {"none": true, "note": "P-CBS(직접발행 유동화수익증권)의 편입조건은 아직 제공되지 않았습니다. 받는 대로 이 탭에 넣겠습니다. 참고로 2026-3 IM의 증권 조건은 선순위 국고채 기준금리 + SP(수요예측으로 확정), 후순위 별도 금리입니다."}};
+let tsel="중견기업",tver="new";
+const f3=v=>v==null?'—':v.toFixed(3).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+const fd=v=>v==null?'-':v===0?'0':(v>0?'+':'')+f3(v);
+function terms(){
+  const T=tver==='new'?TERMS_NEW:TERMS_OLD;
+  if(!T[tsel])tsel="중견기업";
+  $('#tbadge').textContent=tver==='new'?'기준금리 적용일 2026.11.25 종가':'7.21 안내 기준(참고용, 현재 조건 아님)';
+  $('#tbadge').className='pill '+(tver==='new'?'lb':'st-발행예정');
+  $('#ttabs').innerHTML=Object.keys(T).map(k=>`<button role="tab" aria-selected="${k===tsel}" data-k="${k}">${k}</button>`).join('');
+  $('#ttabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tsel=b.dataset.k;terms()});
+  const t=T[tsel];
+  if(t.none){$('#ttable').innerHTML=`<tbody><tr style="cursor:default"><td style="white-space:normal;padding:24px"><span class="pill st-발행예정">미제공</span> 편입조건 자료가 아직 없습니다.</td></tr></tbody>`;$('#tnote').textContent=t.note;return}
+  if(tver==='new'){
+    $('#ttable').innerHTML=`<thead><tr><th>등급</th><th class="n">기준금리<br><small>11.25 종가</small></th><th class="n">가산금리</th><th class="n">표면금리</th><th class="n">후순위 인수</th><th class="n">조달비용</th><th class="n">7.21 대비</th></tr></thead><tbody>${t.rows.map(r=>`<tr style="cursor:default"><td class="mono"><b>${r[0]}</b></td><td class="n">${r[1].toFixed(3)}</td><td class="n">${r[2]?f3(r[2]):'-'}</td><td class="n">${f3(r[3])}</td><td class="n ${r[4]==null?'empty':''}">${r[4]==null?'—':f3(r[4])}</td><td class="n ${r[5]==null?'empty':''}"><b>${f3(r[5])}</b></td><td class="n ${r[6]<0?'dn':r[6]>0?'up':''}">${fd(r[6])}</td></tr>`).join('')}</tbody>`;
+  } else {
+    $('#ttable').innerHTML=`<thead><tr>${t.cols.map((c,i)=>`<th class="${i?'n':''}">${c}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr style="cursor:default"><td class="mono"><b>${r[0]}</b></td><td class="n">${r[1].toFixed(3)}</td><td class="n">${r[2]?r[2].toFixed(2):'-'}</td><td class="n">${r[3].toFixed(2)}</td><td class="n"><b>${r[4].toFixed(3)}</b></td><td class="n ${r[5]<0?'dn':r[5]>0?'up':''}">${r[5]?(r[5]>0?'+':'')+f3(r[5]):'-'}</td></tr>`).join('')}</tbody>`;
+  }
+  $('#tnote').textContent=t.note;
+}
+$('#tver').onchange=e=>{tver=e.target.value;terms()};
+terms();
+
+// docs
+const DOCS=[
+ {id:"guide",title:"신용보증기금 P-CBO 편입추천 프로그램 안내 (대·중견)",meta:"주간사 안내자료 · 2026.7 · 3쪽",pdf:"docs/2026-07-pcbo-guide.pdf",pages:3,
+  pts:["2026년 총 4.4조원 지원 계획 (신규 2.8조, 차환 1.6조)","3년 만기 사모사채, 3개월 이자후급, 고정금리, 후순위채 매입","대기업·중견기업 등급별 한도와 예상금리 (7.28 기준)","편입 희망월 전월 W-2주까지 신청서·신용평가서 제출","신용평가 3사 회사채 등급 및 Full Report 필요 (3~4주 소요)"]}
+];
+function docs(){
+  $('#docs-list').innerHTML=DOCS.map(d=>`<article class="panel docrow"><div class="dh"><h3>${d.title}</h3><div class="meta">${d.meta}</div></div>
+   <ul>${d.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+   <a class="btn" href="${d.pdf}" target="_blank" rel="noopener">원본 PDF 열기</a></article>`).join('');
+}
+docs();
+</script>
+
+</body>
+</html>
