@@ -140,8 +140,8 @@ tbody tr:active td{background:var(--navy-soft)}
 <div class="notice g">
   <b>DART 공시</b> 등 공개자료 기준 (2020.1~2026.11 발행분)<br>
   <b>잔액은 추정치</b> · 오류가 있을 수 있으며 참고용으로 책임지지 않습니다.<br>
-  문의: 한국투자증권 구조화금융부 황상철 차장<br>
-  <span class="mono">hwangsc@koreainvestment.com</span>
+  문의: 한국투자증권 구조화금융부 황상철 차장 · 이주영 과장<br>
+  hwangsc@koreainvestment.com · juyoung121@koreainvestment.com
 </div>
 
 <main class="g">
@@ -237,7 +237,7 @@ function render(){
   const rows=filtered(),live=rows.filter(r=>r.status==='잔액보유');
   const cos=new Set(rows.map(r=>r.company)).size,bal=Math.round(live.reduce((a,r)=>a+r.balance,0)),amt=Math.round(rows.reduce((a,r)=>a+r.amount,0));
   $('#kpis').innerHTML=`<div class="kpi"><span>편입기업</span><b>${fmt(cos)}<small>개사</small></b></div><div class="kpi"><span>누적 발행</span><b>${fmt(amt)}<small>억</small></b></div><div class="kpi"><span>잔액</span><b>${fmt(bal)}<small>억</small></b></div>`;
-  $('#asof').textContent=`잔액 기준 ${ASOF}`;
+  $('#asof').textContent=`2020년 1월 이후 발행분 · 잔액 기준 ${ASOF}`;
   const pages=Math.max(1,Math.ceil(rows.length/st.per));st.page=Math.min(st.page,pages-1);
   const sl=rows.slice(st.page*st.per,(st.page+1)*st.per);
   $('#count').textContent=`${fmt(rows.length)}건 중 ${rows.length?st.page*st.per+1:0}–${st.page*st.per+sl.length}`;
