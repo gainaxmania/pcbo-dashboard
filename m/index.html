@@ -92,7 +92,8 @@ table.tt td.c{font-weight:700;color:var(--brown)}
 .kpi b{font-family:var(--mono);font-size:15px;color:var(--brown);font-weight:500;white-space:nowrap}
 .kpi b small{font-family:var(--font);font-size:10px;color:var(--muted);margin-left:2px}
 
-.filters{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:6px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.filters input{grid-column:1/-1}
 .filters input,.filters select{width:100%;font:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);min-width:0}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);gap:8px}
 
@@ -171,6 +172,7 @@ tbody tr:active td{background:var(--navy-soft)}
   <div class="filters">
     <input id="q" type="search" placeholder="기업명·업종·증권사" aria-label="검색">
     <select id="fp" aria-label="상품"><option value="">전체 상품</option><option>P-CBO</option><option value="P-CBO(해외)">신보글로벌</option><option>P-CBS</option></select>
+    <select id="fz" aria-label="기업구분"><option value="">전체 기업구분</option><option>대기업</option><option>중견기업</option><option>중소기업</option></select>
     <select id="fs" aria-label="상태"><option value="">전체 상태</option><option>잔액보유</option><option>차환완료</option><option>상환완료</option></select>
   </div>
   <div class="meta"><span id="count">불러오는 중…</span><span>행을 누르면 상세 · 표는 옆으로 밀림</span></div>
@@ -194,7 +196,7 @@ tbody tr:active td{background:var(--navy-soft)}
 const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('ko-KR');
 const SIZE_COLOR={"대기업":"var(--c-big)","중견기업":"var(--c-mid)","중소기업":"var(--c-sme)"};
 const SHORT={"대기업":"대","중견기업":"중견","중소기업":"중소"};
-let DATA=[],BYID={},ASOF='2026-11-30',st={q:'',p:'',s:'',page:0,per:30};
+let DATA=[],BYID={},ASOF='2026-11-30',st={q:'',p:'',s:'',z:'',page:0,per:30};
 const TERMS={"대기업": {"rows": [["AAA", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA+", 4.152, 0, 4.152, 0.4, 4.552, -0.327], ["AA", 4.191, 0, 4.191, 0.4, 4.591, -0.325], ["AA-", 4.242, 0, 4.242, 0.4, 4.642, -0.328], ["A+", 4.627, 0, 4.627, 0.4, 5.027, -0.317], ["A", 4.9, 0, 4.9, 0.4, 5.3, -0.316], ["A-", 5.356, 0, 5.356, 0.4, 5.756, -0.316], ["BBB+", 5.356, 0.8, 6.156, 0.5, 6.656, -0.316], ["BBB", 5.356, 1.6, 6.956, 0.5, 7.456, -0.316], ["BBB-", 5.356, 2.4, 7.756, 0.5, 8.256, -0.316], ["BB+", 5.356, 3.9, 9.256, 0.8, 10.056, -0.316], ["BB", 5.356, 5.4, 10.756, 1.0, 11.756, -0.316], ["BB-", 5.356, 6.9, 12.256, 1.2, 13.456, -0.316]], "note": "기준금리 = 등급민평(11.25 종가). A- 이상은 해당 등급민평을 그대로 쓰고, BBB+ 이하는 A- 등급민평(5.356%)에 등급별 가산금리를 더합니다. 일괄가산 0. 개별민평 보유 기업은 개별민평 적용."}, "중견기업": {"rows": [["AAA", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA+", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA", 4.057, 0, 4.057, 0.4, 4.457, -0.328], ["AA-", 4.057, 0.1, 4.157, 0.4, 4.557, -0.328], ["A+", 4.057, 0.2, 4.257, 0.4, 4.657, -0.328], ["A", 4.057, 0.3, 4.357, 0.4, 4.757, -0.328], ["A-", 4.057, 0.4, 4.457, 0.4, 4.857, -0.328], ["BBB+", 4.057, 0.5, 4.557, 0.5, 5.057, -0.328], ["BBB", 4.057, 0.6, 4.657, 0.5, 5.157, -0.328], ["BBB-", 4.057, 0.7, 4.757, 0.5, 5.257, -0.328], ["BB+", 4.057, 1.1, 5.157, 0.8, 5.957, -0.328], ["BB", 4.057, 1.5, 5.557, 1.0, 6.557, -0.328], ["BB-", 4.057, 1.9, 5.957, 1.2, 7.157, -0.328]], "note": "기준금리 = AAA 3년 등급민평 4.057%(11.25 종가), 모든 등급 동일. 가산금리·후순위 인수비율은 7.21 안내와 같습니다."}, "중소기업": {"rows": [["K1", 4.057, 0.2, 4.257, 0.2, 4.457, -0.328], ["K2", 4.057, 0.4, 4.457, 0.3, 4.757, -0.328], ["K3", 4.057, 0.6, 4.657, 0.4, 5.057, -0.328], ["K4", 4.057, 0.8, 4.857, 0.5, 5.357, -0.328], ["K5", 4.057, 1.0, 5.057, 0.6, 5.657, -0.328], ["K6", 4.057, 1.2, 5.257, 0.7, 5.957, -0.328], ["K7", 4.057, 1.7, 5.757, 1.0, 6.757, -0.328], ["K8", 4.057, 2.1, 6.157, 1.2, 7.357, -0.328], ["K9", 4.057, 2.5, 6.557, 1.4, 7.957, -0.328], ["K10", 4.057, 2.9, 6.957, 1.6, 8.557, -0.328], ["K11", 4.057, 3.3, 7.357, null, null, null], ["K12", 4.057, 3.7, 7.757, null, null, null], ["K13", 4.057, 3.7, 7.757, null, null, null], ["K14", 4.057, 3.7, 7.757, null, null, null], ["K15", 4.057, 3.7, 7.757, null, null, null]], "note": "기준금리 = AAA 3년 4.057%(11.25 종가). 외부등급 환산: AA-~BBB- → K1, BB+ → K4, BB → K5, BB- → K6. K11~K15는 원본에 후순위 인수비율이 비어 있어 조달비용을 비워 뒀습니다."}, "여전사": {"rows": [["AAA", 4.057, 0, 4.057, 0.4, 4.457, null], ["AA+", 4.057, 0, 4.057, 0.4, 4.457, null], ["AA", 4.057, 0.1, 4.157, 0.4, 4.557, null], ["AA-", 4.057, 0.2, 4.257, 0.4, 4.657, null], ["A+", 4.057, 0.7, 4.757, 0.4, 5.157, null], ["A", 4.057, 0.9, 4.957, 0.4, 5.357, null], ["A-", 4.057, 1.1, 5.157, 0.4, 5.557, null], ["BBB+", 4.057, 1.6, 5.657, 0.5, 6.157, null], ["BBB", 4.057, 1.9, 5.957, 0.5, 6.457, null], ["BBB-", 4.057, 2.2, 6.257, 0.5, 6.757, null]], "note": "제22차 조건표에 새로 있는 구분입니다(7.21 안내자료에는 없음). 기준금리 4.057%(11.25 종가)."}, "부신사": {"rows": [["AAA", 4.057, 0, 4.057, 3.0, 7.057, null], ["AA+", 4.057, 0, 4.057, 3.0, 7.057, null], ["AA", 4.057, 0, 4.057, 3.0, 7.057, null], ["AA-", 4.057, 0.1, 4.157, 3.0, 7.157, null], ["A+", 4.057, 0.2, 4.257, 3.0, 7.257, null], ["A", 4.057, 0.3, 4.357, 3.0, 7.357, null], ["A-", 4.057, 0.4, 4.457, 3.0, 7.457, null], ["BBB+", 4.057, 0.5, 4.557, 3.0, 7.557, null], ["BBB", 4.057, 0.6, 4.657, 3.0, 7.657, null], ["BBB-", 4.057, 0.7, 4.757, 3.0, 7.757, null]], "note": "제22차 조건표에 새로 있는 구분입니다. 가산금리는 중견기업과 같고 후순위 인수비율이 3.0%로 높습니다. 기준금리 4.057%(11.25 종가)."}, "P-CBS": {"none": true, "note": "P-CBS(직접발행 유동화수익증권)의 편입조건은 아직 제공되지 않았습니다. 받는 대로 이 탭에 넣겠습니다. 참고로 2026-3 IM의 증권 조건은 선순위 국고채 기준금리 + SP(수요예측으로 확정), 후순위 별도 금리입니다."}};
 let tsel="중견기업";
 const f3=v=>v==null?'—':(+v.toFixed(3)).toString();
@@ -235,7 +237,7 @@ function prepare(arr){
 }
 const rnd=s=>(s||'').replace(/신보(\d{4})제(\d+)차.*/,'$1-$2차').replace(/신보글로벌.*?(\d{4}).*?(\d+).*/,'글로벌$1-$2').replace(/신보 유동화수익증권 /,'CBS ');
 const d8=s=>s?s.slice(2).replace(/-/g,'.'):'';
-function filtered(){const q=st.q.trim().toLowerCase();return DATA.filter(r=>(!q||r.hay.includes(q))&&(!st.p||r.product===st.p)&&(!st.s||r.status===st.s))}
+function filtered(){const q=st.q.trim().toLowerCase();return DATA.filter(r=>(!q||r.hay.includes(q))&&(!st.p||r.product===st.p)&&(!st.s||r.status===st.s)&&(!st.z||r.size===st.z))}
 function render(){
   const rows=filtered(),live=rows.filter(r=>r.status==='잔액보유');
   const cos=new Set(rows.map(r=>r.company)).size,bal=Math.round(live.reduce((a,r)=>a+r.balance,0)),amt=Math.round(rows.reduce((a,r)=>a+r.amount,0));
@@ -263,6 +265,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('#tb').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)open(tr.dataset.id)};
 let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value;st.page=0;render()},150)};
 $('#fp').onchange=e=>{st.p=e.target.value;st.page=0;render()};
+$('#fz').onchange=e=>{st.z=e.target.value;st.page=0;render()};
 $('#fs').onchange=e=>{st.s=e.target.value;st.page=0;render()};
 $('#per').onchange=e=>{st.per=+e.target.value;st.page=0;render()};
 $('#prev').onclick=()=>{st.page--;render();$('#listbox').scrollTop=0};
