@@ -1,0 +1,13 @@
+# OS / 편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+# 비공개 자료는 이 저장소(공개)에 올리지 않습니다
+*간담회*
+*IM*.pdf
+private/
